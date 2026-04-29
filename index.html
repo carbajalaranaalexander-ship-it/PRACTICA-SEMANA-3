@@ -1,0 +1,657 @@
+<!DOCTYPE html>
+<html lang="es-PE">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, shrink-to-fit=no">
+
+    <!-- SEO Meta Tags Optimizados -->
+    <meta name="description"
+        content="Plataforma de gestión de proyectos técnicos - UNCP. Dashboard interactivo con Bootstrap 5 y Tailwind CSS. Diseño responsivo y accesible.">
+    <meta name="keywords" content="UNCP, proyectos técnicos, dashboard, Bootstrap, Tailwind CSS, gestión de proyectos">
+    <meta name="author" content="Equipo de Desarrollo UNCP">
+    <meta name="robots" content="index, follow">
+    <meta name="theme-color" content="#1a1a2e">
+
+    <!-- Open Graph para redes sociales -->
+    <meta property="og:title" content="Dashboard de Proyectos Técnicos | UNCP">
+    <meta property="og:description" content="Sistema de gestión y visualización de proyectos técnicos universitarios">
+    <meta property="og:type" content="website">
+    <meta property="og:locale" content="es_PE">
+
+    <!-- Twitter Card -->
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Dashboard Proyectos UNCP">
+
+    <!-- Canonical URL -->
+    <link rel="canonical" href="https://proyectos.uncp.edu.pe/dashboard">
+
+    <title>Dashboard de Proyectos Técnicos | UNCP 2026</title>
+
+    <!-- 
+        ==========================================
+        CDN's OPTIMIZADOS
+        Bootstrap 5.3.3 + Tailwind CSS Play CDN
+        Sin @import en CSS local
+        ==========================================
+    -->
+
+    <!-- Bootstrap 5.3.3 CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" rel="stylesheet"
+        integrity="sha384-QWTKZyjpPEjISv5WaRU9OFeRpok6YctnYmDr5pNlyT2bRjXh0JMhjY6hW+ALEwIH" crossorigin="anonymous">
+
+    <!-- Bootstrap Icons -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet">
+
+    <!-- Tailwind CSS Play CDN (Solo para desarrollo) -->
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <!-- Configuración de Tailwind para evitar conflictos -->
+    <script>
+        tailwind.config = {
+            prefix: 'tw-',  // Prefijo para evitar conflictos con Bootstrap
+            corePlugins: {
+                preflight: false,  // Desactiva el reset de Tailwind para no interferir con Bootstrap
+            },
+            theme: {
+                extend: {
+                    colors: {
+                        primary: '#1a1a2e',
+                        secondary: '#16213e',
+                        accent: '#e94560',
+                        gold: '#ffd700',
+                    },
+                    fontFamily: {
+                        'sans': ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+                    },
+                }
+            }
+        }
+    </script>
+
+    <!-- 
+        ==========================================
+        CSS LOCAL OPTIMIZADO
+        Sin @import, solo variables y ajustes finos
+        ==========================================
+    -->
+    <link rel="stylesheet" href="styles.css">
+
+    <!-- Precarga de fuentes -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800;900&display=swap"
+        rel="stylesheet">
+</head>
+
+<body class="tw-font-sans">
+    <!-- 
+        ==========================================
+        SKIP LINK - Accesibilidad
+        Visible al foco para navegación por teclado
+        ==========================================
+    -->
+    <a href="#main-content"
+        class="skip-link tw-fixed tw-top-4 tw-left-4 tw-bg-accent tw-text-white tw-px-4 tw-py-2 tw-rounded-lg tw-z-50 tw--translate-y-20 focus:tw-translate-y-0 tw-transition-transform tw-duration-200">
+        Saltar al contenido principal
+    </a>
+
+    <!-- 
+        ==========================================
+        NAVBAR HÍBRIDO (Bootstrap + Tailwind)
+        Bootstrap: navbar-expand-lg, collapse, toggler
+        Tailwind: sombras, espaciado, transiciones
+        ==========================================
+    -->
+    <nav class="navbar navbar-expand-lg navbar-dark tw-bg-primary tw-shadow-lg tw-sticky tw-top-0 tw-z-40"
+        role="navigation" aria-label="Navegación principal">
+        <div class="container-fluid tw-px-6">
+            <!-- Logo con estilos Tailwind -->
+            <a class="navbar-brand tw-font-bold tw-text-2xl tw-tracking-tight tw-flex tw-items-center tw-gap-2"
+                href="#">
+                <i class="bi bi-code-slash tw-text-gold tw-text-3xl"></i>
+                <span class="tw-bg-gradient-to-r tw-from-gold tw-to-accent tw-bg-clip-text tw-text-transparent">
+                    TechUNCP
+                </span>
+            </a>
+
+            <!-- 
+                Botón Toggler Bootstrap 
+                Funciona sin JS adicional gracias a Bootstrap JS
+            -->
+            <button
+                class="navbar-toggler tw-border-2 tw-border-gold tw-p-2 tw-rounded-lg tw-transition-all hover:tw-bg-gold/20"
+                type="button" data-bs-toggle="collapse" data-bs-target="#navbarMain" aria-controls="navbarMain"
+                aria-expanded="false" aria-label="Abrir menú de navegación">
+                <span class="navbar-toggler-icon"></span>
+            </button>
+
+            <!-- Menú colapsable -->
+            <div class="collapse navbar-collapse tw-ml-6" id="navbarMain">
+                <ul class="navbar-nav me-auto mb-2 mb-lg-0 tw-gap-2">
+                    <li class="nav-item">
+                        <a class="nav-link active tw-px-4 tw-py-2 tw-rounded-lg tw-transition-all hover:tw-bg-white/10"
+                            aria-current="page" href="#dashboard">
+                            <i class="bi bi-speedometer2 tw-mr-2"></i>Dashboard
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link tw-px-4 tw-py-2 tw-rounded-lg tw-transition-all hover:tw-bg-white/10"
+                            href="#proyectos">
+                            <i class="bi bi-folder tw-mr-2"></i>Proyectos
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link tw-px-4 tw-py-2 tw-rounded-lg tw-transition-all hover:tw-bg-white/10"
+                            href="#equipo">
+                            <i class="bi bi-people tw-mr-2"></i>Equipo
+                        </a>
+                    </li>
+                    <li class="nav-item">
+                        <a class="nav-link tw-px-4 tw-py-2 tw-rounded-lg tw-transition-all hover:tw-bg-white/10"
+                            href="#contacto">
+                            <i class="bi bi-envelope tw-mr-2"></i>Contacto
+                        </a>
+                    </li>
+                </ul>
+
+                <!-- Botón con estilos Tailwind -->
+                <button
+                    class="btn tw-bg-gold tw-text-primary tw-font-bold tw-px-6 tw-py-2 tw-rounded-full tw-transition-all hover:tw-bg-white hover:tw-shadow-xl hover:tw-scale-105"
+                    type="button">
+                    <i class="bi bi-plus-circle tw-mr-2"></i>Nuevo Proyecto
+                </button>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 
+        ==========================================
+        CONTENIDO PRINCIPAL
+        ==========================================
+    -->
+    <main id="main-content" role="main">
+
+        <!-- 
+            ==========================================
+            HERO SECTION HÍBRIDA
+            Bootstrap: display-4, lead, d-flex, gap
+            Tailwind: text-balance, max-w-3xl, bg-gradient-to-r
+            ==========================================
+        -->
+        <section class="hero-section tw-relative tw-overflow-hidden" id="dashboard" aria-labelledby="hero-title">
+            <!-- Fondo con gradiente Tailwind -->
+            <div
+                class="tw-bg-gradient-to-br tw-from-primary tw-via-secondary tw-to-accent tw-text-white tw-py-16 md:tw-py-24">
+                <div class="container">
+                    <div class="row align-items-center tw-min-h-[400px]">
+                        <div class="col-lg-7 tw-space-y-6">
+                            <span
+                                class="badge tw-bg-gold/20 tw-text-gold tw-px-4 tw-py-2 tw-rounded-full tw-font-semibold tw-text-sm">
+                                <i class="bi bi-lightning-charge tw-mr-2"></i>Plataforma Oficial UNCP
+                            </span>
+
+                            <h1 id="hero-title" class="display-3 fw-bold tw-text-balance tw-leading-tight">
+                                Gestiona tus
+                                <span
+                                    class="tw-bg-gradient-to-r tw-from-gold tw-to-yellow-300 tw-bg-clip-text tw-text-transparent">
+                                    Proyectos Técnicos
+                                </span>
+                                de Forma Inteligente
+                            </h1>
+
+                            <p class="lead tw-text-white/80 tw-text-balance tw-max-w-2xl">
+                                Dashboard interactivo para visualizar, administrar y colaborar en proyectos
+                                de ingeniería con métricas en tiempo real.
+                            </p>
+
+                            <div class="d-flex gap-3 flex-wrap tw-mt-8">
+                                <a href="#proyectos"
+                                    class="btn tw-bg-white tw-text-primary tw-font-bold tw-px-8 tw-py-3 tw-rounded-full tw-shadow-lg tw-transition-all hover:tw-shadow-xl hover:tw-scale-105">
+                                    <i class="bi bi-rocket-takeoff tw-mr-2"></i>Comenzar Ahora
+                                </a>
+                                <a href="#demo"
+                                    class="btn tw-border-2 tw-border-white tw-text-white tw-font-bold tw-px-8 tw-py-3 tw-rounded-full tw-transition-all hover:tw-bg-white hover:tw-text-primary">
+                                    <i class="bi bi-play-circle tw-mr-2"></i>Ver Demo
+                                </a>
+                            </div>
+                        </div>
+
+                        <div class="col-lg-5 tw-hidden lg:tw-block">
+                            <!-- Ilustración decorativa -->
+                            <div class="tw-relative">
+                                <div class="tw-bg-white/10 tw-backdrop-blur-lg tw-rounded-2xl tw-p-6 tw-shadow-2xl">
+                                    <div class="tw-grid tw-grid-cols-2 tw-gap-4">
+                                        <div class="tw-bg-white/20 tw-rounded-xl tw-p-4 tw-text-center">
+                                            <i class="bi bi-kanban tw-text-4xl tw-text-gold"></i>
+                                            <p class="tw-mt-2 tw-font-semibold">Kanban</p>
+                                        </div>
+                                        <div class="tw-bg-white/20 tw-rounded-xl tw-p-4 tw-text-center">
+                                            <i class="bi bi-graph-up tw-text-4xl tw-text-gold"></i>
+                                            <p class="tw-mt-2 tw-font-semibold">Métricas</p>
+                                        </div>
+                                        <div class="tw-bg-white/20 tw-rounded-xl tw-p-4 tw-text-center">
+                                            <i class="bi bi-people tw-text-4xl tw-text-gold"></i>
+                                            <p class="tw-mt-2 tw-font-semibold">Equipos</p>
+                                        </div>
+                                        <div class="tw-bg-white/20 tw-rounded-xl tw-p-4 tw-text-center">
+                                            <i class="bi bi-shield-check tw-text-4xl tw-text-gold"></i>
+                                            <p class="tw-mt-2 tw-font-semibold">Seguridad</p>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            ==========================================
+            GRID DE TARJETAS (Sistema Híbrido)
+            Bootstrap: row + col-md-4 (12 columnas)
+            Tailwind: rounded-xl, shadow-lg, hover:scale-105
+            No usamos @media manuales
+            ==========================================
+        -->
+        <section class="tw-py-16 tw-bg-gray-50" id="proyectos" aria-labelledby="proyectos-title">
+            <div class="container">
+                <div class="text-center tw-mb-12">
+                    <h2 id="proyectos-title" class="display-5 fw-bold tw-text-primary tw-mb-4">
+                        Proyectos Destacados
+                    </h2>
+                    <p class="lead tw-text-gray-600 tw-mx-auto tw-max-w-2xl">
+                        Explora nuestra colección de proyectos técnicos innovadores desarrollados por estudiantes de la
+                        UNCP
+                    </p>
+                </div>
+
+                <!-- 
+                    Grid Bootstrap (row + col-md-4)
+                    con utilidades Tailwind para estilos visuales
+                -->
+                <div class="row g-4">
+
+                    <!-- Tarjeta 1 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                        <article
+                            class="card tw-rounded-2xl tw-overflow-hidden tw-shadow-lg tw-border-0 tw-transition-all tw-duration-300 hover:tw-shadow-2xl hover:tw--translate-y-2">
+                            <div class="tw-relative tw-overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1551288049-bebda4e38f71?w=600&h=400&fit=crop"
+                                    class="card-img-top tw-h-48 tw-object-cover tw-transition-transform tw-duration-500 hover:tw-scale-110"
+                                    alt="Dashboard de monitoreo IoT con gráficos en tiempo real" loading="lazy">
+                                <span
+                                    class="badge tw-absolute tw-top-4 tw-right-4 tw-bg-accent tw-text-white tw-px-3 tw-py-2 tw-rounded-full tw-font-semibold">
+                                    <i class="bi bi-star-fill tw-mr-1"></i>Destacado
+                                </span>
+                            </div>
+                            <div class="card-body tw-p-6">
+                                <div class="tw-flex tw-items-center tw-gap-2 tw-mb-3">
+                                    <span
+                                        class="tw-bg-blue-100 tw-text-blue-800 tw-px-3 tw-py-1 tw-rounded-full tw-text-xs tw-font-semibold">IoT</span>
+                                    <span
+                                        class="tw-bg-green-100 tw-text-green-800 tw-px-3 tw-py-1 tw-rounded-full tw-text-xs tw-font-semibold">En
+                                        Desarrollo</span>
+                                </div>
+                                <h3 class="card-title tw-text-xl tw-font-bold tw-mb-3 tw-text-primary">
+                                    Sistema de Monitoreo IoT para Agricultura Inteligente
+                                </h3>
+                                <p class="card-text tw-text-gray-600 tw-mb-4">
+                                    Red de sensores inalámbricos con dashboard en tiempo real para optimización de riego
+                                    y monitoreo de cultivos.
+                                </p>
+                                <div class="tw-flex tw-items-center tw-justify-between tw-border-t tw-pt-4">
+                                    <div class="tw-flex tw-items-center tw-gap-2">
+                                        <i class="bi bi-clock tw-text-gray-500"></i>
+                                        <span class="tw-text-sm tw-text-gray-500">Actualizado hace 2 días</span>
+                                    </div>
+                                    <a href="#"
+                                        class="tw-text-accent tw-font-semibold tw-no-underline hover:tw-underline"
+                                        aria-label="Ver detalles del proyecto IoT">
+                                        Ver más <i class="bi bi-arrow-right tw-ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Tarjeta 2 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                        <article
+                            class="card tw-rounded-2xl tw-overflow-hidden tw-shadow-lg tw-border-0 tw-transition-all tw-duration-300 hover:tw-shadow-2xl hover:tw--translate-y-2">
+                            <div class="tw-relative tw-overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1633356122544-f134324a6cee?w=600&h=400&fit=crop"
+                                    class="card-img-top tw-h-48 tw-object-cover tw-transition-transform tw-duration-500 hover:tw-scale-110"
+                                    alt="Dashboard de análisis de datos con inteligencia artificial" loading="lazy">
+                            </div>
+                            <div class="card-body tw-p-6">
+                                <div class="tw-flex tw-items-center tw-gap-2 tw-mb-3">
+                                    <span
+                                        class="tw-bg-purple-100 tw-text-purple-800 tw-px-3 tw-py-1 tw-rounded-full tw-text-xs tw-font-semibold">IA/ML</span>
+                                    <span
+                                        class="tw-bg-yellow-100 tw-text-yellow-800 tw-px-3 tw-py-1 tw-rounded-full tw-text-xs tw-font-semibold">Beta</span>
+                                </div>
+                                <h3 class="card-title tw-text-xl tw-font-bold tw-mb-3 tw-text-primary">
+                                    Clasificador de Imágenes con Deep Learning
+                                </h3>
+                                <p class="card-text tw-text-gray-600 tw-mb-4">
+                                    Red neuronal convolucional para detección automática de defectos en procesos de
+                                    manufactura industrial.
+                                </p>
+                                <div class="tw-flex tw-items-center tw-justify-between tw-border-t tw-pt-4">
+                                    <div class="tw-flex tw-items-center tw-gap-2">
+                                        <i class="bi bi-people tw-text-gray-500"></i>
+                                        <span class="tw-text-sm tw-text-gray-500">Equipo de 4 personas</span>
+                                    </div>
+                                    <a href="#"
+                                        class="tw-text-accent tw-font-semibold tw-no-underline hover:tw-underline"
+                                        aria-label="Ver detalles del proyecto IA">
+                                        Ver más <i class="bi bi-arrow-right tw-ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+
+                    <!-- Tarjeta 3 -->
+                    <div class="col-md-6 col-lg-4" data-aos="fade-up">
+                        <article
+                            class="card tw-rounded-2xl tw-overflow-hidden tw-shadow-lg tw-border-0 tw-transition-all tw-duration-300 hover:tw-shadow-2xl hover:tw--translate-y-2">
+                            <div class="tw-relative tw-overflow-hidden">
+                                <img src="https://images.unsplash.com/photo-1460925895917-afdab827c52f?w=600&h=400&fit=crop"
+                                    class="card-img-top tw-h-48 tw-object-cover tw-transition-transform tw-duration-500 hover:tw-scale-110"
+                                    alt="Aplicación web progresiva con gráficos financieros" loading="lazy">
+                                <span
+                                    class="badge tw-absolute tw-top-4 tw-right-4 tw-bg-green-500 tw-text-white tw-px-3 tw-py-2 tw-rounded-full tw-font-semibold">
+                                    <i class="bi bi-check-circle tw-mr-1"></i>Completado
+                                </span>
+                            </div>
+                            <div class="card-body tw-p-6">
+                                <div class="tw-flex tw-items-center tw-gap-2 tw-mb-3">
+                                    <span
+                                        class="tw-bg-orange-100 tw-text-orange-800 tw-px-3 tw-py-1 tw-rounded-full tw-text-xs tw-font-semibold">Web
+                                        App</span>
+                                    <span
+                                        class="tw-bg-green-100 tw-text-green-800 tw-px-3 tw-py-1 tw-rounded-full tw-text-xs tw-font-semibold">Producción</span>
+                                </div>
+                                <h3 class="card-title tw-text-xl tw-font-bold tw-mb-3 tw-text-primary">
+                                    Dashboard Financiero con PWA
+                                </h3>
+                                <p class="card-text tw-text-gray-600 tw-mb-4">
+                                    Aplicación web progresiva para visualización de datos financieros con funcionalidad
+                                    offline.
+                                </p>
+                                <div class="tw-flex tw-items-center tw-justify-between tw-border-t tw-pt-4">
+                                    <div class="tw-flex tw-items-center tw-gap-2">
+                                        <i class="bi bi-star tw-text-warning"></i>
+                                        <span class="tw-text-sm tw-text-gray-500">4.8 (124 reseñas)</span>
+                                    </div>
+                                    <a href="#"
+                                        class="tw-text-accent tw-font-semibold tw-no-underline hover:tw-underline"
+                                        aria-label="Ver detalles del proyecto Web App">
+                                        Ver más <i class="bi bi-arrow-right tw-ml-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </article>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 
+            ==========================================
+            FORMULARIO CON VALIDACIÓN UI
+            Bootstrap: form-control, is-invalid, peer
+            Tailwind: focus rings, transiciones suaves
+            Accesibilidad: aria-describedby, labels vinculados
+            ==========================================
+        -->
+        <section class="tw-py-16 tw-bg-white" id="contacto" aria-labelledby="form-title">
+            <div class="container">
+                <div class="row justify-content-center">
+                    <div class="col-lg-8">
+                        <div class="text-center tw-mb-12">
+                            <h2 id="form-title" class="display-5 fw-bold tw-text-primary tw-mb-4">
+                                Propón tu Proyecto
+                            </h2>
+                            <p class="lead tw-text-gray-600">
+                                Completa el formulario y nuestro equipo evaluará tu propuesta técnica
+                            </p>
+                        </div>
+
+                        <div class="card tw-rounded-2xl tw-shadow-xl tw-border tw-border-gray-100 tw-p-6 md:tw-p-8">
+                            <form novalidate aria-label="Formulario de propuesta de proyecto">
+
+                                <!-- Nombre del proyecto -->
+                                <div class="mb-4">
+                                    <label for="projectName" class="form-label tw-font-semibold tw-text-gray-700">
+                                        Nombre del Proyecto <span class="tw-text-accent">*</span>
+                                    </label>
+                                    <input type="text"
+                                        class="form-control form-control-lg tw-rounded-xl tw-border-2 tw-border-gray-200 tw-transition-all focus:tw-border-accent focus:tw-ring-2 focus:tw-ring-accent/20"
+                                        id="projectName" name="projectName" required aria-required="true"
+                                        aria-describedby="projectNameHelp projectNameError"
+                                        placeholder="Ej: Sistema de Monitoreo IoT">
+                                    <div id="projectNameHelp" class="form-text tw-text-sm tw-text-gray-500 tw-mt-1">
+                                        El nombre debe ser descriptivo y único
+                                    </div>
+                                    <div id="projectNameError" class="invalid-feedback tw-text-accent tw-font-medium">
+                                        <i class="bi bi-exclamation-triangle tw-mr-1"></i>
+                                        Por favor, ingresa un nombre válido para el proyecto
+                                    </div>
+                                </div>
+
+                                <!-- Categoría -->
+                                <div class="mb-4">
+                                    <label for="category" class="form-label tw-font-semibold tw-text-gray-700">
+                                        Categoría <span class="tw-text-accent">*</span>
+                                    </label>
+                                    <select
+                                        class="form-select form-select-lg tw-rounded-xl tw-border-2 tw-border-gray-200 tw-transition-all focus:tw-border-accent focus:tw-ring-2 focus:tw-ring-accent/20"
+                                        id="category" name="category" required aria-required="true"
+                                        aria-describedby="categoryError">
+                                        <option value="" selected disabled>Selecciona una categoría...</option>
+                                        <option value="iot">Internet de las Cosas (IoT)</option>
+                                        <option value="ia">Inteligencia Artificial</option>
+                                        <option value="web">Desarrollo Web</option>
+                                        <option value="robotica">Robótica</option>
+                                        <option value="movil">Desarrollo Móvil</option>
+                                    </select>
+                                    <div id="categoryError" class="invalid-feedback tw-text-accent tw-font-medium">
+                                        <i class="bi bi-exclamation-triangle tw-mr-1"></i>
+                                        Selecciona una categoría para tu proyecto
+                                    </div>
+                                </div>
+
+                                <!-- Descripción -->
+                                <div class="mb-4">
+                                    <label for="description" class="form-label tw-font-semibold tw-text-gray-700">
+                                        Descripción Técnica <span class="tw-text-accent">*</span>
+                                    </label>
+                                    <textarea
+                                        class="form-control form-control-lg tw-rounded-xl tw-border-2 tw-border-gray-200 tw-transition-all focus:tw-border-accent focus:tw-ring-2 focus:tw-ring-accent/20"
+                                        id="description" name="description" rows="4" required aria-required="true"
+                                        aria-describedby="descriptionHelp descriptionError"
+                                        placeholder="Describe los objetivos técnicos, tecnologías a utilizar y resultados esperados..."></textarea>
+                                    <div id="descriptionHelp" class="form-text tw-text-sm tw-text-gray-500 tw-mt-1">
+                                        Mínimo 50 caracteres para una descripción adecuada
+                                    </div>
+                                    <div id="descriptionError" class="invalid-feedback tw-text-accent tw-font-medium">
+                                        <i class="bi bi-exclamation-triangle tw-mr-1"></i>
+                                        La descripción debe tener al menos 50 caracteres
+                                    </div>
+                                </div>
+
+                                <!-- Email de contacto -->
+                                <div class="mb-4">
+                                    <label for="email" class="form-label tw-font-semibold tw-text-gray-700">
+                                        Email de Contacto <span class="tw-text-accent">*</span>
+                                    </label>
+                                    <div class="input-group">
+                                        <span
+                                            class="input-group-text tw-rounded-l-xl tw-bg-gray-50 tw-border-2 tw-border-gray-200">
+                                            <i class="bi bi-envelope"></i>
+                                        </span>
+                                        <input type="email"
+                                            class="form-control form-control-lg tw-rounded-r-xl tw-border-2 tw-border-gray-200 tw-transition-all focus:tw-border-accent focus:tw-ring-2 focus:tw-ring-accent/20"
+                                            id="email" name="email" required aria-required="true"
+                                            aria-describedby="emailError" placeholder="tu.email@uncp.edu.pe">
+                                    </div>
+                                    <div id="emailError" class="invalid-feedback tw-text-accent tw-font-medium">
+                                        <i class="bi bi-exclamation-triangle tw-mr-1"></i>
+                                        Ingresa un correo electrónico institucional válido
+                                    </div>
+                                </div>
+
+                                <!-- Términos y condiciones -->
+                                <div class="mb-4">
+                                    <div class="form-check">
+                                        <input
+                                            class="form-check-input tw-w-5 tw-h-5 tw-mt-1 tw-border-2 tw-border-gray-300 tw-rounded focus:tw-ring-2 focus:tw-ring-accent/20"
+                                            type="checkbox" id="terms" name="terms" required aria-required="true"
+                                            aria-describedby="termsError">
+                                        <label class="form-check-label tw-ml-2 tw-text-gray-700" for="terms">
+                                            Acepto los <a href="#" class="tw-text-accent tw-font-semibold">términos y
+                                                condiciones</a>
+                                            y la <a href="#" class="tw-text-accent tw-font-semibold">política de
+                                                privacidad</a>
+                                        </label>
+                                    </div>
+                                    <div id="termsError" class="invalid-feedback tw-text-accent tw-font-medium">
+                                        <i class="bi bi-exclamation-triangle tw-mr-1"></i>
+                                        Debes aceptar los términos para continuar
+                                    </div>
+                                </div>
+
+                                <!-- Botones de acción -->
+                                <div class="d-flex gap-3 flex-wrap">
+                                    <button type="submit"
+                                        class="btn tw-bg-accent tw-text-white tw-font-bold tw-px-8 tw-py-3 tw-rounded-full tw-shadow-lg tw-transition-all hover:tw-bg-red-600 hover:tw-shadow-xl hover:tw-scale-105">
+                                        <i class="bi bi-send tw-mr-2"></i>Enviar Propuesta
+                                    </button>
+                                    <button type="reset"
+                                        class="btn tw-border-2 tw-border-gray-300 tw-text-gray-700 tw-font-bold tw-px-8 tw-py-3 tw-rounded-full tw-transition-all hover:tw-bg-gray-50">
+                                        <i class="bi bi-arrow-counterclockwise tw-mr-2"></i>Limpiar
+                                    </button>
+                                </div>
+                            </form>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- Footer -->
+    <footer class="tw-bg-primary tw-text-white tw-py-12" role="contentinfo">
+        <div class="container">
+            <div class="row">
+                <div class="col-md-6 tw-mb-6 md:tw-mb-0">
+                    <h3 class="tw-text-2xl tw-font-bold tw-mb-4">
+                        <i class="bi bi-code-slash tw-text-gold tw-mr-2"></i>TechUNCP
+                    </h3>
+                    <p class="tw-text-white/70">
+                        Plataforma oficial de gestión de proyectos técnicos de la Universidad Nacional del Centro del
+                        Perú.
+                    </p>
+                </div>
+                <div class="col-md-3 tw-mb-6 md:tw-mb-0">
+                    <h4 class="tw-font-bold tw-mb-3">Enlaces</h4>
+                    <ul class="list-unstyled tw-space-y-2">
+                        <li><a href="#" class="tw-text-white/70 tw-no-underline hover:tw-text-gold">Dashboard</a></li>
+                        <li><a href="#" class="tw-text-white/70 tw-no-underline hover:tw-text-gold">Proyectos</a></li>
+                        <li><a href="#" class="tw-text-white/70 tw-no-underline hover:tw-text-gold">Documentación</a>
+                        </li>
+                    </ul>
+                </div>
+                <div class="col-md-3">
+                    <h4 class="tw-font-bold tw-mb-3">Contacto</h4>
+                    <ul class="list-unstyled tw-space-y-2 tw-text-white/70">
+                        <li><i class="bi bi-geo-alt tw-mr-2 tw-text-gold"></i>Huancayo, Perú</li>
+                        <li><i class="bi bi-envelope tw-mr-2 tw-text-gold"></i>proyectos@uncp.edu.pe</li>
+                        <li><i class="bi bi-telephone tw-mr-2 tw-text-gold"></i>(064) 481-060</li>
+                    </ul>
+                </div>
+            </div>
+            <hr class="tw-my-8 tw-border-white/20">
+            <p class="text-center tw-text-white/50 tw-text-sm">
+                &copy; 2026 TechUNCP. Todos los derechos reservados.
+            </p>
+        </div>
+    </footer>
+
+    <!-- 
+        ==========================================
+        SCRIPTS
+        Bootstrap JS Bundle con Popper
+        ==========================================
+    -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"
+        integrity="sha384-YvpcrYf0tY3lHB60NNkmXc5s9fDVZLESaAA55NDzOxhy9GkcIdslK1eN7N6jIeHz" crossorigin="anonymous">
+        </script>
+
+    <!-- Validación de formulario personalizada -->
+    <script>
+            (function () {
+                'use strict';
+
+                // Seleccionar el formulario
+                const form = document.querySelector('form');
+
+                // Validación al enviar
+                form.addEventListener('submit', function (event) {
+                    if (!form.checkValidity()) {
+                        event.preventDefault();
+                        event.stopPropagation();
+
+                        // Anunciar error a lectores de pantalla
+                        const firstError = form.querySelector(':invalid');
+                        if (firstError) {
+                            firstError.focus();
+                            const errorMessage = firstError.getAttribute('aria-describedby');
+                            if (errorMessage) {
+                                const errorElement = document.getElementById(errorMessage);
+                                if (errorElement) {
+                                    errorElement.setAttribute('role', 'alert');
+                                }
+                            }
+                        }
+                    } else {
+                        // Éxito - Feedback visual
+                        event.preventDefault();
+                        const submitBtn = form.querySelector('button[type="submit"]');
+                        const originalText = submitBtn.innerHTML;
+                        submitBtn.innerHTML = '<i class="bi bi-check-circle tw-mr-2"></i>¡Enviado con Éxito!';
+                        submitBtn.classList.add('tw-bg-green-500');
+
+                        setTimeout(() => {
+                            form.reset();
+                            submitBtn.innerHTML = originalText;
+                            submitBtn.classList.remove('tw-bg-green-500');
+                        }, 3000);
+                    }
+
+                    form.classList.add('was-validated');
+                });
+
+                // Validación en tiempo real para mejor UX
+                const inputs = form.querySelectorAll('input, textarea, select');
+                inputs.forEach(input => {
+                    input.addEventListener('input', function () {
+                        if (this.checkValidity()) {
+                            this.classList.remove('is-invalid');
+                            this.classList.add('is-valid');
+                        } else {
+                            this.classList.remove('is-valid');
+                            this.classList.add('is-invalid');
+                        }
+                    });
+                });
+            })();
+    </script>
+</body>
+
+</html>

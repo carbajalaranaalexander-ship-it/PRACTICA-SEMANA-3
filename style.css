@@ -1,0 +1,27 @@
+/* ================================================
+   CSS LOCAL OPTIMIZADO
+   Solo ajustes finos y variables personalizadas
+   Sin @import para no bloquear el render
+   ================================================ */
+
+/* Variables CSS personalizadas */
+:root {
+    --primary: #1a1a2e;
+    --secondary: #16213e;
+    --accent: #e94560;
+    --gold: #ffd700;
+    --radius-sm: 0.5rem;
+    --radius-md: 0.75rem;
+    --radius-lg: 1rem;
+    --radius-xl: 1.5rem;
+}
+
+/* Skip Link Accesible */
+.skip-link {
+    position: fixed;
+    top: 16px;
+    left: 16px;
+    background-color: var(--accent);
+    color: white;
+    padding: 12px 24px;
+    border-radius: var(--radius-lg);
